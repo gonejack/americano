@@ -8,47 +8,24 @@ Download the Apple silicon ZIP from [GitHub Releases](https://github.com/gonejac
 
 ## If macOS blocks the app
 
-Americano is signed locally and has not been notarized by Apple. On first launch, macOS may say it cannot verify the developer. Only proceed if you trust the copy you downloaded from [Americano’s releases](https://github.com/gonejack/americano/releases).
+Americano is signed locally and has not been notarized by Apple. On first launch, macOS may say it cannot verify the developer.
 
-> If macOS says the app is damaged or will harm your Mac, stop. Discard that copy and [review Apple’s guidance](https://support.apple.com/en-us/102445) before trying again.
-
-**Choose just one option.** Expand the method that suits your Mac to see its instructions.
+Choose one of these options:
 
 <details>
-<summary><strong>Allow Americano in System Settings</strong></summary>
+<summary><strong>By using System Settings</strong></summary>
 
 1. Try opening `Americano.app` in Applications, then dismiss the warning.
 2. Go to **System Settings → Privacy & Security** and scroll to **Security**.
 3. Find the message about Americano and click **Open Anyway**. Authenticate if prompted and confirm that you want to open the app.
 
-The button is available for [about an hour after a blocked launch](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac). If it has disappeared, try opening Americano again.
-
 </details>
 
 <details>
-<summary><strong>Open from Finder</strong> (macOS 13 or 14 only)</summary>
-
-Control-click `Americano.app` in Applications, choose **Open**, then confirm with **Open**. [On macOS 15 and later](https://developer.apple.com/news/?id=saqachfa), use System Settings instead.
-
-</details>
-
-<details>
-<summary><strong>Verify and open Americano in Terminal</strong></summary>
-
-Download the ZIP and its matching `.sha256` file to Downloads. This example checks version 1.0.
+<summary><strong>By using Terminal</strong></summary>
 
 ```sh
-cd ~/Downloads
-shasum -a 256 -c Americano-1.0-macOS-arm64.zip.sha256
-```
-
-For other versions, substitute the filename from that release. An `OK` result means the ZIP matches the published checksum. If the check fails, discard the ZIP and download it again.
-
-If you trust the source and macOS only warns about an unidentified developer, you can remove the quarantine attribute from the copy you extracted from the verified ZIP and moved to Applications.
-
-```sh
-xattr -d com.apple.quarantine /Applications/Americano.app
-open /Applications/Americano.app
+xattr -d com.apple.quarantine Americano.app
 ```
 
 </details>
