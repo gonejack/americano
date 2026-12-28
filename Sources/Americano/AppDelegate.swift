@@ -349,11 +349,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func about() {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = localized("美式咖啡", "Americano") + " 1.0"
+        alert.messageText = localized("美式咖啡", "Americano")
+        if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
+            alert.messageText += " \(version)"
+        }
         alert.informativeText = localized(
-            "让 Mac 在空闲时保持唤醒。合上屏幕、手动选择睡眠或电量过低时，Mac 仍可进入睡眠。\n\n右键点击咖啡杯，随时打开菜单。",
-            "Keep your Mac awake while idle. Closing the lid, choosing Sleep or a critically low battery can still put it to sleep.\n\nRight-click the cup to open the menu."
+            "让 Mac 在空闲时保持唤醒。合上屏幕、手动选择睡眠或电量过低时，Mac 仍可进入睡眠。",
+            "Keep your Mac awake while idle. Closing the lid, choosing Sleep or a critically low battery can still put it to sleep."
         )
+        let repository = "https://github.com/gonejack/americano"
+        let link = NSTextField(labelWithAttributedString: NSAttributedString(
+            string: repository, attributes: [.link: repository]
+        ))
+        link.isSelectable = true
+        link.allowsEditingTextAttributes = true
+        link.sizeToFit()
+        alert.accessoryView = link
         alert.runModal()
     }
 }
