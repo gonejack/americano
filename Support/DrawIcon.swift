@@ -13,7 +13,7 @@ func gradient(_ colors: [Int], in shape: NSBezierPath, angle: CGFloat = -90) {
 func shadow(_ blur: CGFloat, dy: CGFloat, fill: () -> Void) {
     NSGraphicsContext.saveGraphicsState()
     let shade = NSShadow()
-    shade.shadowColor = color(0x17083d, 0.45)
+    shade.shadowColor = color(0x061033, 0.48)
     shade.shadowOffset = NSSize(width: 0, height: dy)
     shade.shadowBlurRadius = blur
     shade.set()
@@ -25,24 +25,41 @@ func draw() {
     let background = NSBezierPath(roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824),
                                   xRadius: 186, yRadius: 186)
     shadow(24, dy: -12) {
-        color(0x43219b).setFill()
+        color(0x081744).setFill()
         background.fill()
     }
-    gradient([0x9581ff, 0x6543df, 0x371886], in: background, angle: -68)
-    color(0xffffff, 0.24).setStroke()
+    gradient([0x2e52c7, 0x17309a, 0x0a1957], in: background, angle: -68)
+    color(0xffffff, 0.22).setStroke()
     background.lineWidth = 5
     background.stroke()
+
+    // Center the cup and its handle within the icon.
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current?.cgContext.translateBy(x: 15, y: 42)
 
     let handle = NSBezierPath()
     handle.move(to: .init(x: 660, y: 534))
     handle.curve(to: .init(x: 619, y: 370), controlPoint1: .init(x: 862, y: 617),
                  controlPoint2: .init(x: 811, y: 384))
-    handle.lineWidth = 49
-    color(0xe7e1fb).setStroke()
-    shadow(18, dy: -12) { handle.stroke() }
-    handle.lineWidth = 34
-    color(0xffffff, 0.6).setStroke()
-    handle.stroke()
+    let handleShape = NSBezierPath(cgPath: handle.cgPath.copy(
+        strokingWithWidth: 49, lineCap: .round, lineJoin: .round, miterLimit: 10, transform: .identity))
+    let handleColors = [0xf5f9ff, 0xffffff, 0xd5e2f9, 0x9bb0d7]
+
+    func fillHandle() {
+        gradient(handleColors, in: handleShape, angle: -55)
+    }
+
+    func drawHandle() {
+        fillHandle()
+        handle.lineWidth = 18
+        handle.lineCapStyle = .round
+        handle.lineJoinStyle = .round
+        color(0xffffff, 0.28).setStroke()
+        handle.stroke()
+    }
+
+    shadow(36, dy: -28) { fillHandle() }
+    drawHandle()
 
     let bowl = NSBezierPath()
     bowl.move(to: .init(x: 234, y: 590))
@@ -52,31 +69,34 @@ func draw() {
                controlPoint2: .init(x: 712, y: 358))
     bowl.close()
     shadow(36, dy: -28) {
-        color(0xc0b1ec).setFill()
+        color(0xc2d2f2).setFill()
         bowl.fill()
     }
-    gradient([0xe2d9ff, 0xffffff, 0xfffafd, 0xd2c5f7, 0x9382c7], in: bowl, angle: -24)
+    gradient([0xe9f0ff, 0xffffff, 0xfbfdff, 0xccdbf7, 0x8398c6], in: bowl, angle: -24)
     let rim = NSBezierPath(ovalIn: NSRect(x: 234, y: 509, width: 478, height: 162))
-    gradient([0xffffff, 0xfaf6ff], in: rim)
+    gradient([0xffffff, 0xf7faff], in: rim)
     let inside = NSBezierPath(ovalIn: NSRect(x: 260, y: 532, width: 426, height: 114))
-    gradient([0xbbaadd, 0xf2eaff], in: inside)
+    gradient([0xb3c5e8, 0xeef4ff], in: inside)
     NSGraphicsContext.saveGraphicsState()
     inside.addClip()
     gradient([0x8c4522, 0xd38b45, 0xbf7134], in: NSBezierPath(ovalIn: NSRect(x: 249, y: 508, width: 448, height: 118)))
     gradient([0x341711, 0x682b18], in: NSBezierPath(ovalIn: NSRect(x: 272, y: 519, width: 402, height: 92)))
     NSGraphicsContext.restoreGraphicsState()
 
-    for x: CGFloat in [393, 473, 553] {
-        let steam = NSBezierPath()
-        steam.move(to: .init(x: x, y: 703))
-        steam.curve(to: .init(x: x + 8, y: x == 473 ? 824 : 795),
-                    controlPoint1: .init(x: x + 44, y: 750),
-                    controlPoint2: .init(x: x - 42, y: 750))
-        steam.lineWidth = 22
-        steam.lineCapStyle = .round
-        color(0xffffff, 0.94).setStroke()
-        steam.stroke()
+    // Redraw the visible handle over the bowl's shadow so it joins cleanly.
+    func clipOutside(_ shape: NSBezierPath) {
+        let clip = NSBezierPath(rect: NSRect(x: 0, y: 0, width: 1024, height: 1024))
+        clip.append(shape)
+        clip.windingRule = .evenOdd
+        clip.addClip()
     }
+    NSGraphicsContext.saveGraphicsState()
+    clipOutside(bowl)
+    clipOutside(rim)
+    drawHandle()
+    NSGraphicsContext.restoreGraphicsState()
+
+    NSGraphicsContext.restoreGraphicsState()
 }
 
 let folder = URL(fileURLWithPath: CommandLine.arguments[1])
