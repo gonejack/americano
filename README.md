@@ -1,6 +1,18 @@
-# Americano
+<p align="center">
+  <img src="Docs/AppIcon.png" width="144" height="144" alt="Americano app icon">
+</p>
 
-Americano keeps your Mac awake while it is idle. It lives in the menu bar and runs on macOS 13 or later. It uses Swift, AppKit, and IOKit with no third-party dependencies.
+<h1 align="center">Americano</h1>
+
+<p align="center">
+  Americano keeps your Mac awake while it is idle. It lives in the menu bar and runs on macOS 13 or later. It uses Swift, AppKit, and IOKit with no third-party dependencies.
+</p>
+
+<p align="center">
+  <a href="https://github.com/gonejack/americano/releases/latest"><img src="https://img.shields.io/github/v/release/gonejack/americano?style=flat-square" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-13%2B-black?style=flat-square&amp;logo=apple" alt="macOS 13 or later">
+  <img src="https://img.shields.io/badge/Apple%20Silicon-arm64-blue?style=flat-square" alt="Apple Silicon (arm64)">
+</p>
 
 ## Install
 
