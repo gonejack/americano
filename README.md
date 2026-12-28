@@ -4,7 +4,55 @@ Americano keeps your Mac awake while it is idle. It lives in the menu bar and ru
 
 ## Install
 
-Download the Apple silicon ZIP from [GitHub Releases](https://github.com/gonejack/americano/releases/latest). Unzip it and move `Americano.app` to Applications. The app is signed locally and has not been notarized by Apple. You can also [build from source](#build-and-test).
+Download the Apple silicon ZIP from [GitHub Releases](https://github.com/gonejack/americano/releases/latest). Unzip it, move `Americano.app` to Applications, and open it. If you see a security warning, follow the steps below.
+
+## If macOS blocks the app
+
+Americano is signed locally and has not been notarized by Apple. On first launch, macOS may say it cannot verify the developer. Only proceed if you trust the copy you downloaded from [Americano’s releases](https://github.com/gonejack/americano/releases).
+
+> If macOS says the app is damaged or will harm your Mac, stop. Discard that copy and [review Apple’s guidance](https://support.apple.com/en-us/102445) before trying again.
+
+### Allow Americano in System Settings
+
+1. Try opening `Americano.app` in Applications, then dismiss the warning.
+2. Go to **System Settings → Privacy & Security** and scroll to **Security**.
+3. Find the message about Americano and click **Open Anyway**. Authenticate if prompted and confirm that you want to open the app.
+
+The button is available for [about an hour after a blocked launch](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac). If it has disappeared, try opening Americano again.
+
+### Open from Finder on macOS 13 or 14
+
+Control-click `Americano.app` in Applications, choose **Open**, then confirm with **Open**. [On macOS 15 and later](https://developer.apple.com/news/?id=saqachfa), use System Settings instead.
+
+### Verify and open the app in Terminal
+
+Download the ZIP and its matching `.sha256` file to Downloads. This example checks version 1.0.
+
+```sh
+cd ~/Downloads
+shasum -a 256 -c Americano-1.0-macOS-arm64.zip.sha256
+```
+
+For other versions, substitute the filename from that release. An `OK` result means the ZIP matches the published checksum. If the check fails, discard the ZIP and download it again.
+
+If you trust the source and macOS only warns about an unidentified developer, you can remove the quarantine attribute from the copy you extracted from the verified ZIP and moved to Applications.
+
+```sh
+xattr -d com.apple.quarantine /Applications/Americano.app
+open /Applications/Americano.app
+```
+
+### Build from source
+
+With Xcode or the Command Line Tools installed, you can build and launch Americano directly from Terminal.
+
+```sh
+git clone https://github.com/gonejack/americano.git
+cd americano
+make run
+```
+
+This builds and opens `dist/Americano.app`. See [Build and test](#build-and-test) for more options.
 
 ## Start a session
 
