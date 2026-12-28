@@ -95,9 +95,5 @@ jobs:
           gh release create "$TAG" "$archive" "$archive.sha256" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" \
             --generate-notes --notes-file - <<'NOTES'
-          Americano keeps your Mac awake from the menu bar. Choose a timed session or **Indefinitely**. The cup shows the remaining time or ∞.
-
-          **Install on Apple silicon with macOS 13 or later**
-
           Download the macOS arm64 ZIP below, unzip it, and move `Americano.app` to Applications. The app is signed locally and has not been notarized by Apple.
           NOTES
