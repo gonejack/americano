@@ -64,3 +64,13 @@ open dist/Americano.app --args --start
 ```
 
 To inspect active power assertions, run `pmset -g assertions | rg Americano`. An active session normally holds one system assertion and one display assertion. Allowing display sleep keeps only the system assertion. Deactivating releases both.
+
+## Publish a release
+
+The [Release workflow](https://github.com/gonejack/americano/actions/workflows/release.yml) runs on GitHub Actions. It tests the tagged source, builds the Apple silicon app on macOS, verifies the unzipped app, and publishes the ZIP and its SHA-256 checksum to GitHub Releases.
+
+1. Update `CFBundleShortVersionString` and increment `CFBundleVersion` in `Support/Info.plist`. Commit and push the changes to `main`.
+2. Create and push a matching version tag. For example, for version `1.1`, run `git tag -a v1.1 -m "Americano 1.1"` followed by `git push origin v1.1`.
+3. Check the workflow run and verify the assets on [GitHub Releases](https://github.com/gonejack/americano/releases).
+
+To publish an existing tag that has no release, open **Actions → Release → Run workflow** on `main` and enter the tag. The workflow checks out that tag and verifies its version before building.
