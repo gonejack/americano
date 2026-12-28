@@ -4,7 +4,7 @@ Americano keeps your Mac awake while it is idle. It lives in the menu bar and ru
 
 ## Install
 
-Download the Apple silicon ZIP from [GitHub Releases](https://github.com/gonejack/americano/releases/latest). Unzip it, move `Americano.app` to Applications, and open it. If you see a security warning, follow the steps below.
+Download the Apple silicon ZIP from [GitHub Releases](https://github.com/gonejack/americano/releases/latest). Unzip it, move `Americano.app` to Applications, and open it. For help with a security warning, see [If macOS blocks the app](#if-macos-blocks-the-app).
 
 ## If macOS blocks the app
 
@@ -12,7 +12,10 @@ Americano is signed locally and has not been notarized by Apple. On first launch
 
 > If macOS says the app is damaged or will harm your Mac, stop. Discard that copy and [review Apple’s guidance](https://support.apple.com/en-us/102445) before trying again.
 
-### Allow Americano in System Settings
+**Choose just one option.** Expand the method that suits your Mac to see its instructions.
+
+<details>
+<summary><strong>Allow Americano in System Settings</strong></summary>
 
 1. Try opening `Americano.app` in Applications, then dismiss the warning.
 2. Go to **System Settings → Privacy & Security** and scroll to **Security**.
@@ -20,11 +23,17 @@ Americano is signed locally and has not been notarized by Apple. On first launch
 
 The button is available for [about an hour after a blocked launch](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac). If it has disappeared, try opening Americano again.
 
-### Open from Finder on macOS 13 or 14
+</details>
+
+<details>
+<summary><strong>Open from Finder</strong> (macOS 13 or 14 only)</summary>
 
 Control-click `Americano.app` in Applications, choose **Open**, then confirm with **Open**. [On macOS 15 and later](https://developer.apple.com/news/?id=saqachfa), use System Settings instead.
 
-### Verify and open the app in Terminal
+</details>
+
+<details>
+<summary><strong>Verify and open Americano in Terminal</strong></summary>
 
 Download the ZIP and its matching `.sha256` file to Downloads. This example checks version 1.0.
 
@@ -42,7 +51,10 @@ xattr -d com.apple.quarantine /Applications/Americano.app
 open /Applications/Americano.app
 ```
 
-### Build from source
+</details>
+
+<details>
+<summary><strong>Build from source</strong> (requires Xcode or Command Line Tools)</summary>
 
 With Xcode or the Command Line Tools installed, you can build and launch Americano directly from Terminal.
 
@@ -53,6 +65,8 @@ make run
 ```
 
 This builds and opens `dist/Americano.app`. See [Build and test](#build-and-test) for more options.
+
+</details>
 
 ## Start a session
 
