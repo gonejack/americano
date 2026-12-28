@@ -132,6 +132,19 @@ Americano leaves your system power settings unchanged. Closing the lid, choosing
 - Closing the lid, choosing Sleep manually, or reaching a critically low battery level can still put your Mac to sleep.
 - Launch at login requires moving the app to Applications and opening it from there before enabling the option.
 
+## Uninstall
+
+1. Quit Americano from its menu.
+2. Remove any Americano entry from **System Settings › General › Login Items & Extensions** (called **Login Items** on older macOS versions).
+3. Delete `Americano.app` from Applications.
+4. Optionally remove the saved preferences, which macOS does not delete automatically:
+
+```sh
+defaults delete local.americano.Americano
+```
+
+This removes `~/Library/Preferences/local.americano.Americano.plist`, which stores your preferences, default duration, and shortcut.
+
 ## Build and test
 
 Install Xcode or the Command Line Tools with Swift support. Run these commands from the project root.

@@ -132,6 +132,19 @@ make run
 - 合上机盖、手动选择“睡眠”，或电池电量达到极低水平时，Mac 仍可能进入睡眠。
 - 登录时打开需要先将应用移到“应用程序”文件夹并从那里打开，然后才能启用该选项。
 
+## 卸载
+
+1. 退出应用。
+2. 在**系统设置 › 通用 › 登录项与扩展**（旧版 macOS 为“登录项”）中移除任何 Americano 条目。
+3. 从“应用程序”文件夹中删除 `Americano.app`。
+4. 可选：删除保存的偏好设置（macOS 不会自动清理）：
+
+```sh
+defaults delete local.americano.Americano
+```
+
+这会删除 `~/Library/Preferences/local.americano.Americano.plist`，其中保存着你的设置、默认时长和快捷键。
+
 ## 构建与测试
 
 安装带 Swift 支持的 Xcode 或 Command Line Tools。在项目根目录运行以下命令。
