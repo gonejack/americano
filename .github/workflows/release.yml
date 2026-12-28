@@ -93,7 +93,7 @@ jobs:
           remote_commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)
           test "$remote_commit" = "$COMMIT"
           gh release create "$TAG" "$archive" "$archive.sha256" \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --title "Americano $version" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" \
             --generate-notes --notes-file - <<'NOTES'
           Americano keeps your Mac awake from the menu bar. Choose a timed session or **Indefinitely**. The cup shows the remaining time or ∞.
 
