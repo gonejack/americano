@@ -1,3 +1,4 @@
+<!--suppress HtmlDeprecatedAttribute -->
 <p align="center">
   <img src="Docs/AppIcon.png" width="144" height="144" alt="Americano app icon">
 </p>
@@ -14,38 +15,65 @@
   <img src="https://img.shields.io/badge/Apple%20Silicon-arm64-blue?style=flat-square" alt="Apple Silicon (arm64)">
 </p>
 
-## Install
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-Download the Apple silicon ZIP from [GitHub Releases](https://github.com/gonejack/americano/releases/latest). Unzip it, move `Americano.app` to Applications, and open it. For help with a security warning, see [If macOS blocks the app](#if-macos-blocks-the-app).
+## Screenshots
+
+<p align="center">
+  <img src="Docs/menu-bar.png" width="336" alt="The cup appears idle, active indefinitely, with 3 hours 59 minutes left, and with 9 minutes 59 seconds left.">
+</p>
+
+## Features
+
+- Keeps your Mac awake from the menu bar with no Dock icon
+- Choose **Indefinitely**, **10 Minutes**, **30 Minutes**, or **1**, **2**, **4**, **8**, or **12 Hours**
+- Set a custom duration from 1 to 1,440 minutes with **More → Custom Duration**
+- A full cup means Americano is keeping your Mac awake; the cup is empty when Americano is inactive or paused
+- Choosing another duration starts a new timer immediately
+- Menu bar countdown that shows `hh:mm`, `mm:ss`, or `∞` and freezes while a session is paused
+- Global keyboard shortcuts such as **⌃⌥A**, using Control, Option, or Command with a letter, number, or space
+- Optional launch at login, activation at launch, and left-click session toggle (all off by default)
+- Configurable default duration for shortcuts, left clicks, and activation at launch
+- Options to show the countdown, dim the inactive cup, allow the display to sleep, pause while the screen is locked, and stop when switching to battery power
+- Follows the macOS language preference order, supports English and Simplified Chinese, and falls back to English
+- Dark, light, and system appearance options via **More → Appearance**
+- Built with Swift, AppKit, and IOKit with no third-party dependencies
+
+## Download and install
+
+1. Open the [latest release](https://github.com/gonejack/americano/releases/latest).
+2. Download the Apple silicon `.zip` file.
+3. Unzip it, then drag `Americano.app` into your **Applications** folder.
+4. Open Americano from Applications. If macOS shows a security warning, see the next section.
 
 ## If macOS blocks the app
 
 Americano is signed locally and has not been notarized by Apple. On first launch, macOS may say it cannot verify the developer.
 
-Choose one of these options:
+The exact steps depend on your macOS version. After allowing the app once, you can open it normally.
 
-<details>
-<summary><strong>By using System Settings</strong></summary>
+### Option 1: Use Terminal (recommended)
 
-1. Try opening `Americano.app` in Applications, then dismiss the warning.
-2. Go to **System Settings → Privacy & Security** and scroll to **Security**.
-3. Find the message about Americano and click **Open Anyway**. Authenticate if prompted and confirm that you want to open the app.
-
-</details>
-
-<details>
-<summary><strong>By using Terminal</strong></summary>
+If you are comfortable using Terminal, this is the quickest way to clear the warning:
 
 ```sh
-xattr -d com.apple.quarantine Americano.app
+xattr -dr com.apple.quarantine /path/to/Americano.app
 ```
 
-</details>
+Replace the path if the app is somewhere else, then open the app normally.
 
-<details>
-<summary><strong>Build from source</strong> (requires Xcode or Command Line Tools)</summary>
+### Option 2: Allow in System Settings
 
-With Xcode or the Command Line Tools installed, you can build and launch Americano directly from Terminal.
+1. Try to open `Americano.app` in Applications, then dismiss the warning.
+2. Open **System Settings › Privacy & Security**.
+3. Scroll down to **Security**.
+4. Next to the message about Americano, click **Open Anyway**. Authenticate if prompted and confirm that you want to open the app.
+
+### Option 3: Clone and build from source
+
+With Xcode or the Command Line Tools installed, you can build and launch Americano directly from Terminal:
 
 ```sh
 git clone https://github.com/gonejack/americano.git
@@ -55,22 +83,18 @@ make run
 
 This builds and opens `dist/Americano.app`. See [Build and test](#build-and-test) for more options.
 
-</details>
+> If `swiftc` is not available, install the command line tools first with `xcode-select --install`.
 
-## Start a session
+## Usage
 
-Open `Americano.app` and click the coffee cup in the menu bar. Americano has no Dock icon.
+1. Open `Americano.app`. Americano has no Dock icon; click the coffee cup in the menu bar.
+2. Choose **Indefinitely**, **10 Minutes**, **30 Minutes**, or **1**, **2**, **4**, **8**, or **12 Hours**. For a different duration, choose **More → Custom Duration** and enter 1 to 1,440 minutes.
+3. Choose another duration at any time to start a new timer immediately.
+4. Select **Deactivate** or quit Americano to resume normal idle sleep. Timed sessions end automatically.
 
-- Choose **Indefinitely**, **10 Minutes**, **30 Minutes**, or **1**, **2**, **4**, **8**, or **12 Hours**.
-- For a different duration, choose **More → Custom Duration** and enter 1 to 1,440 minutes.
-- A full cup means Americano is keeping your Mac awake. The cup is empty when Americano is inactive or paused. Choosing another duration starts a new timer immediately.
-- Select **Deactivate** or quit Americano to resume normal idle sleep. Timed sessions end automatically.
-
-## Menu bar countdown
+### Menu bar countdown
 
 **Preferences → Advanced → Show countdown** is on by default. The indicator appears beside the cup while a session is in progress.
-
-<img src="Docs/menu-bar.png" width="336" alt="The cup appears idle, active indefinitely, with 3 hours 59 minutes left, and with 9 minutes 59 seconds left.">
 
 | Time remaining | Format | Example |
 | --- | --- | --- |
@@ -80,7 +104,7 @@ Open `Americano.app` and click the coffee cup in the menu bar. Americano has no 
 
 The countdown freezes while a session is paused. Ending the session or turning off **Show countdown** hides the time or ∞. You can still open the menu to see the remaining time, including seconds.
 
-## Preferences
+### Preferences
 
 Click the cup and choose **Preferences**. If Americano is already running, opening the app again also brings up Preferences. Press **⌘O** in that window to open the coffee menu.
 
@@ -90,11 +114,23 @@ Click the cup and choose **Preferences**. If Americano is already running, openi
 
 Americano follows the macOS language preference order. It supports English and Simplified Chinese, with English as the fallback. Choose **More → Appearance** to switch between dark, light, and system appearance.
 
-## Sleep behavior
+### Sleep behavior
 
 **Allow display to sleep** lets the screen turn off while your Mac keeps working. **Pause while screen is locked** releases the sleep assertions and freezes the timer until you unlock the screen. **Deactivate when switching to battery** ends the session when your Mac switches from external power to battery.
 
 Americano leaves your system power settings unchanged. Closing the lid, choosing Sleep manually, or reaching a critically low battery level can still put your Mac to sleep.
+
+## Requirements
+
+- macOS 13.0 or later
+- Apple Silicon (arm64)
+- Xcode or the Command Line Tools with Swift support (only needed to build from source)
+
+## Known limitations
+
+- Americano is signed locally and is not notarized by Apple, so the first launch may show a security warning; see the steps above.
+- Closing the lid, choosing Sleep manually, or reaching a critically low battery level can still put your Mac to sleep.
+- Launch at login requires moving the app to Applications and opening it from there before enabling the option.
 
 ## Build and test
 
@@ -115,13 +151,3 @@ open dist/Americano.app --args --start
 ```
 
 To inspect active power assertions, run `pmset -g assertions | rg Americano`. An active session normally holds one system assertion and one display assertion. Allowing display sleep keeps only the system assertion. Deactivating releases both.
-
-## Publish a release
-
-The [Release workflow](https://github.com/gonejack/americano/actions/workflows/release.yml) runs on GitHub Actions. It tests the tagged source, builds the Apple silicon app on macOS, verifies the unzipped app, and publishes the ZIP and its SHA-256 checksum to GitHub Releases.
-
-1. Update `CFBundleShortVersionString` and increment `CFBundleVersion` in `Support/Info.plist`. Commit and push the changes to `main`.
-2. Create and push a matching version tag. For example, for version `1.1`, run `git tag -a v1.1 -m "Americano 1.1"` followed by `git push origin v1.1`.
-3. Check the workflow run and verify the assets on [GitHub Releases](https://github.com/gonejack/americano/releases).
-
-To publish an existing tag that has no release, open **Actions → Release → Run workflow** on `main` and enter the tag. The workflow checks out that tag and verifies its version before building.
